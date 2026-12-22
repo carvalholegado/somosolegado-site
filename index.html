@@ -1438,6 +1438,74 @@
     0%,100%{box-shadow:0 0 0 0 rgba(177,142,88,.45)}
     55%{box-shadow:0 0 0 6px rgba(177,142,88,0)}
   }
+  /* oferta da mentoria: turma, vagas e os dois planos, compacta */
+  .mentoria-oferta{margin-top:20px}
+  .mentoria-vagas{
+    margin:0 0 12px;text-align:center;
+    font-family:var(--cond);text-transform:uppercase;letter-spacing:.18em;
+    font-size:14px;font-weight:600;color:var(--branco);
+  }
+  .mentoria-vagas strong{color:var(--bronze-claro);font-weight:700}
+  .mentoria-vagas i{
+    display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:9px;
+    background:#3ecf6e;vertical-align:2px;
+    animation:mentoria-vagas-pulso 1.8s ease-in-out infinite;
+  }
+  @keyframes mentoria-vagas-pulso{
+    0%,100%{box-shadow:0 0 0 0 rgba(62,207,110,.45)}
+    55%{box-shadow:0 0 0 6px rgba(62,207,110,0)}
+  }
+  .mentoria-planos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .mentoria-plano{
+    position:relative;border:1px solid rgba(177,142,88,.22);border-radius:22px;
+    background:rgba(255,255,255,.028);padding:16px 18px 15px;text-align:center;
+  }
+  .mentoria-plano.completo{
+    border-color:rgba(177,142,88,.65);
+    background:linear-gradient(180deg,rgba(140,102,54,.20),rgba(140,102,54,.05));
+    box-shadow:0 0 0 1px rgba(177,142,88,.18),0 14px 34px rgba(0,0,0,.35);
+  }
+  .mentoria-plano-selo{
+    position:absolute;top:-11px;left:50%;transform:translateX(-50%);
+    background:var(--bronze);color:#fff;border-radius:999px;padding:4px 13px;
+    font-family:var(--cond);text-transform:uppercase;letter-spacing:.18em;
+    font-size:10.5px;font-weight:600;white-space:nowrap;
+  }
+  .mentoria-plano-preco{
+    margin:0;font-family:var(--cond);font-weight:700;line-height:1;
+    font-size:34px;color:var(--branco);font-variant-numeric:tabular-nums;
+  }
+  .mentoria-plano.completo .mentoria-plano-preco{color:var(--bronze-claro)}
+  .mentoria-plano-preco span{font-size:15px;font-weight:500;color:var(--cinza);letter-spacing:.04em}
+  .mentoria-plano-desc{margin:8px 0 0;color:#ddd6c7;font-size:15px;line-height:1.4}
+  @media(max-width:640px){
+    .mentoria-oferta{margin-top:16px}
+    .mentoria-vagas{font-size:13px;letter-spacing:.13em;margin-bottom:13px}
+    .mentoria-planos{gap:8px}
+    .mentoria-plano{padding:14px 10px 13px;border-radius:20px}
+    .mentoria-plano-preco{font-size:27px}
+    .mentoria-plano-preco span{font-size:13px}
+    .mentoria-plano-desc{font-size:13.5px;margin-top:6px}
+  }
+  /* bolha mais enxuta com a oferta: vagas e planos aparecem sem rolar muito */
+  .mentoria-painel .mentoria-painel-in{padding:26px 32px}
+  .mentoria-painel .mentoria-frentes{margin-top:16px;gap:8px}
+  .mentoria-painel .mentoria-frentes li{padding:12px 18px}
+  .mentoria-painel .mentoria-membros{margin-top:12px;padding:10px 16px}
+  .mentoria-painel .mentoria-oferta{margin-top:14px}
+  .mentoria-painel .mentoria-fecho{margin-top:16px}
+  @media(max-width:640px){
+    .mentoria-painel .mentoria-painel-in{padding:20px 18px}
+    .mentoria-painel .mentoria-painel-titulo{font-size:28px}
+    .mentoria-painel .sec-intro{margin-top:8px;font-size:15.5px}
+    .mentoria-painel .mentoria-frentes{margin-top:12px;gap:7px}
+    .mentoria-painel .mentoria-frentes li{padding:10px 14px}
+    .mentoria-painel .mentoria-frentes h3{font-size:13.5px}
+    .mentoria-painel .mentoria-frentes p{font-size:14.5px;line-height:1.4}
+    .mentoria-painel .mentoria-membros{margin-top:10px;padding:9px 12px}
+    .mentoria-painel .mentoria-oferta{margin-top:12px}
+    .mentoria-painel .mentoria-fecho{margin-top:12px;gap:10px}
+  }
   @media(max-width:640px){
     .mentoria-membros{margin-top:12px;gap:10px;padding:11px 13px;border-radius:20px}
     .mentoria-avatar{width:30px;height:30px;margin-left:-12px}
@@ -1671,6 +1739,112 @@
     .avaliacao-circulo{padding:10% 8%}
     .avaliacao-circulo p{font-size:10.2px;line-height:1.34}
   }
+
+  /* ---------- menos linhas, mais destaque no topico ----------
+     Saem os riscos compridos em bronze que corriam ao lado de cada
+     topico e de cada etiqueta (e o conector que descia pro quadro).
+     No lugar, um anel bronze fechado se desenha em volta do nome do
+     topico e da etiqueta quando eles entram na tela ao rolar, fica
+     aceso enquanto o topico esta em leitura e apaga ao sair. */
+  .topico-linha,
+  .bloco-risco,
+  .conduz-risco,
+  .uniformes-risco,
+  .subtopico i,
+  .avaliacoes-titulo i{display:none}
+  .sec-rotulo::after{display:none}
+  .bloco-quadro::before,
+  .bloco-quadro::after{display:none}
+  .bloco-quadro{margin-top:14px}
+  .conduz-topo,.uniformes-cabeca{justify-content:space-between}
+
+  /* nome do topico dentro de uma oval discreta; o anel acende por cima */
+  .topico{gap:18px}
+  .topico-num{
+    color:rgba(177,142,88,.04);
+    -webkit-text-stroke:1.5px rgba(177,142,88,.34);
+    text-shadow:none;transition:color .5s ease,-webkit-text-stroke-color .5s ease;
+  }
+  .topico.ativo .topico-num{
+    color:rgba(177,142,88,.12);
+    -webkit-text-stroke-color:rgba(177,142,88,.85);
+  }
+  .topico-texto{
+    position:relative;z-index:0;
+    padding:14px 28px 16px;border-radius:999px;
+    border:1px solid rgba(177,142,88,.16);
+    background:rgba(255,255,255,.012);
+    transition:border-color .5s ease,background .5s ease,box-shadow .5s ease;
+  }
+  /* o anel que se desenha em volta do nome */
+  .topico-texto::before{
+    content:"";position:absolute;inset:-1px;padding:2px;border-radius:999px;
+    z-index:1;pointer-events:none;opacity:0;
+    background:conic-gradient(from -90deg at 50% 50%,
+      var(--bronze-claro) var(--giro),rgba(177,142,88,.08) var(--giro));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;
+    mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    mask-composite:exclude;
+    filter:drop-shadow(0 0 6px rgba(177,142,88,.45));
+    transition:opacity .45s ease;
+  }
+  /* halo macio atras da oval, so com o topico em leitura */
+  .topico-texto::after{
+    content:"";position:absolute;inset:-16px -10px;z-index:-1;border-radius:999px;
+    background:radial-gradient(ellipse at 50% 50%,rgba(177,142,88,.16),transparent 70%);
+    opacity:0;transition:opacity .6s ease;pointer-events:none;
+  }
+  .topico.ativo .topico-texto{
+    border-color:rgba(177,142,88,.28);
+    background:linear-gradient(180deg,rgba(140,102,54,.10),rgba(140,102,54,.02));
+    box-shadow:0 14px 36px rgba(0,0,0,.42);
+  }
+  .topico.ativo .topico-texto::before{
+    opacity:1;animation:giro-anel-uma .9s cubic-bezier(.22,.8,.3,1) both;
+  }
+  .topico.ativo .topico-texto::after{opacity:1}
+  .topico-de{transition:color .5s ease}
+  .topico.ativo .topico-de{color:#c7a468}
+
+  /* etiqueta: sem o risco ao lado, o anel se desenha em volta dela.
+     O preenchimento solido sai; fica leve, so o anel e um brilho. */
+  .etiqueta{position:relative}
+  .etiqueta::after{
+    content:"";position:absolute;inset:-1px;padding:2px;border-radius:999px;
+    z-index:1;pointer-events:none;opacity:0;
+    background:conic-gradient(from -90deg at 50% 50%,
+      var(--bronze-claro) var(--giro),rgba(177,142,88,.08) var(--giro));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;
+    mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    mask-composite:exclude;
+    filter:drop-shadow(0 0 5px rgba(177,142,88,.45));
+    transition:opacity .45s ease;
+  }
+  .bloco.ativo .etiqueta{
+    background:linear-gradient(180deg,rgba(140,102,54,.20),rgba(140,102,54,.06)),#0d0b07;
+    border-color:rgba(177,142,88,.30);color:#e8d3a6;
+    box-shadow:0 10px 28px rgba(0,0,0,.45),0 0 26px rgba(140,102,54,.22);
+  }
+  .bloco.ativo .etiqueta::before{background:var(--bronze-claro);box-shadow:0 0 12px rgba(177,142,88,.75)}
+  .bloco.ativo .etiqueta::after{
+    opacity:1;animation:giro-anel-uma .8s cubic-bezier(.22,.8,.3,1) both;
+  }
+  /* quadro em leitura: so uma borda bronze suave, sem barrinha no topo */
+  .bloco.ativo .bloco-quadro{
+    border-color:rgba(177,142,88,.38);
+    box-shadow:0 28px 60px rgba(0,0,0,.48),0 0 40px rgba(140,102,54,.08);
+  }
+
+  @media(max-width:640px){
+    .topico{gap:12px}
+    .topico-texto{padding:11px 20px 13px}
+    .bloco-quadro{margin-top:12px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .topico-texto::before,.etiqueta::after{animation:none!important}
+  }
 </style>
 </head>
 <body>
@@ -1747,6 +1921,20 @@
           <div class="mentoria-membros-texto" aria-hidden="true">
             <span class="mentoria-membros-num" id="mentoria-membros-num">100</span>
             <span class="mentoria-membros-rotulo"><i></i>membros ativos</span>
+          </div>
+        </div>
+        <div class="mentoria-oferta">
+          <p class="mentoria-vagas"><i aria-hidden="true"></i>Turma 07 — restam <strong>5 vagas</strong></p>
+          <div class="mentoria-planos">
+            <div class="mentoria-plano">
+              <p class="mentoria-plano-preco">R$ 20<span>/mês</span></p>
+              <p class="mentoria-plano-desc">Videoaulas e ebook</p>
+            </div>
+            <div class="mentoria-plano completo">
+              <span class="mentoria-plano-selo">Completo</span>
+              <p class="mentoria-plano-preco">R$ 100<span>/mês</span></p>
+              <p class="mentoria-plano-desc">Acompanhamento personalizado</p>
+            </div>
           </div>
         </div>
         <div class="mentoria-fecho">
@@ -2774,6 +2962,18 @@ document.addEventListener("click", function(ev){
   } else {
     Array.prototype.forEach.call(topicos, function(el){ el.classList.add("visivel"); });
   }
+  /* anel do topico: acende quando o nome entra na faixa de leitura
+     da tela e apaga quando sai, dos dois lados da rolagem */
+  if ("IntersectionObserver" in window) {
+    var obsTopicoAtivo = new IntersectionObserver(function(entradas){
+      entradas.forEach(function(e){
+        e.target.classList.toggle("ativo", e.isIntersecting);
+      });
+    }, { rootMargin: "-14% 0px -38% 0px" });
+    Array.prototype.forEach.call(topicos, function(el){ obsTopicoAtivo.observe(el); });
+  } else {
+    Array.prototype.forEach.call(topicos, function(el){ el.classList.add("ativo"); });
+  }
 
   /* blocos tematicos: entram ao rolar e o bloco em leitura fica aceso */
   var blocos = document.querySelectorAll(".bloco");
@@ -2793,8 +2993,17 @@ document.addEventListener("click", function(ev){
       obsBlocoTematico.observe(el);
       obsBlocoAtivo.observe(el);
     });
-  } else {
+  } else if ("IntersectionObserver" in window) {
+    /* sem animacao de entrada, mas o anel da etiqueta ainda acompanha a leitura */
     Array.prototype.forEach.call(blocos, function(el){ el.classList.add("visivel"); });
+    var obsBlocoAtivoCalmo = new IntersectionObserver(function(entradas){
+      entradas.forEach(function(e){
+        e.target.classList.toggle("ativo", e.isIntersecting);
+      });
+    }, { rootMargin: "-42% 0px -42% 0px" });
+    Array.prototype.forEach.call(blocos, function(el){ obsBlocoAtivoCalmo.observe(el); });
+  } else {
+    Array.prototype.forEach.call(blocos, function(el){ el.classList.add("visivel", "ativo"); });
   }
 
   var contadores = document.querySelectorAll(".conta-numero");
